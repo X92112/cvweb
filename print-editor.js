@@ -1,5 +1,5 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=9a4d06507b8f35be';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=9a4d06507b8f35be';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=601268cd9c15d8ee';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=601268cd9c15d8ee';
 
 const get = id => document.getElementById(id);
 const release = new URL(import.meta.url).searchParams.get('v') || 'development';

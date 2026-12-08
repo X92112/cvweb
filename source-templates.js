@@ -1,4 +1,4 @@
-import {findTemplate} from './cv-templates.js?v=9a4d06507b8f35be';
+import {findTemplate} from './cv-templates.js?v=601268cd9c15d8ee';
 
 const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const sourceCache=new Map();
@@ -81,26 +81,69 @@ export async function sourceDocument(template) {
     }`;
   if(template.sourceFolder==='02-modern-sidebar') {
     style.textContent += `
-      .page{display:grid;grid-template-columns:31% 69%;min-height:1123px;background:color-mix(in srgb,${template.accent} 35%,#092531);--color-primary-contrast:#f5fbff}
-      #sidebar{background:transparent;padding:24px 0;min-width:0}
-      #sidebar>.cvweb-photo,#sidebar>.cvweb-photo[data-placeholder=true]{float:none;display:block;width:calc(100% - 48px);height:150px;margin:0 auto 28px;border:3px solid var(--color-surface);padding:4px;border-radius:12px;background:var(--color-surface);object-fit:contain}
-      #sidebar section{background:var(--color-surface);color:#24362f;border-radius:0 24px 24px 0;padding:18px 18px 18px 22px;margin:0 0 18px;border:0}
-      #sidebar h2{font:700 14px/1.3 Arial,sans-serif;letter-spacing:.01em;color:${template.accent};border:0;margin:0 0 12px;padding:0;text-transform:none}
-      #sidebar p,#sidebar li,#sidebar a{color:#24362f;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-      #sidebar .skills-list,#sidebar .languages-list{display:block;list-style:none;padding:0;margin:0}
-      #sidebar .skills-list li,#sidebar .languages-list li{border:0;background:none;padding:0;margin:0 0 6px;border-radius:0}
-      .page main{padding:30px 28px;color:#edf5f8;min-width:0}
-      .page #resume-header{padding:0 0 24px;margin:0 0 26px;border-bottom:1px solid #ffffff60;background:transparent;max-width:none;text-align:start}
-      .page #resume-header h1{color:white;font:600 34px/1.08 var(--font-heading);letter-spacing:-.025em}
-      .page #resume-header .title{color:#dbe8ef;font-size:15px;margin:12px 0 0}
-      .page main section{margin:0 0 28px}
-      .page main h2{font:700 14px/1.4 Arial,sans-serif;letter-spacing:.02em;text-transform:none;color:white;border-bottom:1px solid #ffffff60;padding-bottom:8px;margin:0 0 14px}
-      .page main h3{color:white;font-size:15px;line-height:1.45}
-      .page main p{color:#dbe8ef;font-size:14px;line-height:1.7}
+      .page{
+        display:grid;grid-template-columns:31% 69%;min-height:1123px;
+        background:color-mix(in srgb,${template.accent} 35%,#092531);
+        --color-primary-contrast:#f5fbff;
+      }
+      #sidebar{background:transparent;padding:32px 0 24px;min-width:0}
+      #sidebar>.cvweb-photo,#sidebar>.cvweb-photo[data-placeholder=true]{
+        float:none;display:block;width:calc(100% - 52px);height:164px;
+        margin:0 auto 32px;border:1px solid #ffffff80;padding:8px;
+        border-radius:12px;background:var(--color-surface);object-fit:contain;
+      }
+      #sidebar section{
+        background:var(--color-surface);color:#26353b;
+        border-radius:0 20px 20px 0;padding:20px 20px 20px 26px;
+        margin:0 0 20px;border:0;
+      }
+      #sidebar h2{
+        font:700 14px/1.4 Arial,sans-serif;letter-spacing:.01em;color:${template.accent};
+        border:0;margin:0 0 12px;padding:0;text-transform:none;
+      }
+      #sidebar p,#sidebar li,#sidebar a{
+        color:#26353b;font-size:14px;line-height:1.65;overflow-wrap:anywhere;
+      }
+      #sidebar .skills-list,#sidebar .languages-list{
+        display:block;list-style:none;padding:0;margin:0;
+      }
+      #sidebar .skills-list li,#sidebar .languages-list li{
+        border:0;background:none;padding:0;margin:0 0 8px;border-radius:0;
+      }
+      #sidebar li:last-child{margin-bottom:0}
+      .page main{padding:38px 32px;color:#edf5f8;min-width:0}
+      .page #resume-header{
+        min-height:158px;padding:0 0 28px;margin:0 0 32px;
+        border-bottom:1px solid #ffffff35;background:transparent;
+        max-width:none;text-align:start;
+      }
+      .page #resume-header h1{
+        color:white;font:600 42px/1.12 var(--font-heading);letter-spacing:-.03em;
+      }
+      .page #resume-header .title{
+        color:#dce7f0;font:400 16px/1.5 Arial,sans-serif;margin:12px 0 0;
+      }
+      .page main section{margin:0 0 32px}
+      .page main h2{
+        font:700 15px/1.4 Arial,sans-serif;letter-spacing:.01em;text-transform:none;
+        color:white;border-bottom:1px solid #ffffff45;padding-bottom:10px;margin:0 0 16px;
+      }
+      .page main h3{
+        color:white;font:600 17px/1.45 var(--font-heading);letter-spacing:-.01em;
+      }
+      .page main p{color:#e2eaf0;font:400 15px/1.7 Arial,sans-serif}
+      .page main .cvweb-content article{margin-bottom:24px}
+      .page main .cvweb-content article:last-child{margin-bottom:0}
+      .page .cvweb-entry-heading{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+      .cvweb-entry-label{min-width:0}
+      .page .cvweb-entry-period{
+        flex:none;color:#c4d4df;font:400 12px/1.5 Arial,sans-serif;
+        white-space:nowrap;text-align:end;unicode-bidi:isolate;
+      }
       @media print{
         .page{display:grid;grid-template-columns:31% 69%;min-height:272mm}
-        #sidebar{display:block;padding:20px 0}
-        .page main{padding:24px}
+        #sidebar{display:block;padding:28px 0 20px}
+        .page main{padding:34px 28px}
       }`;
   }
   doc.head.append(style);
@@ -131,10 +174,30 @@ export function updateSourceDocument(doc,draft) {
       }
     } else if(['experience','education'].includes(key)) {
       for(const block of value.split(/\n\s*\n/).filter(block=>block.trim())) {
-        const [title,...lines]=block.split('\n');
+        let [title,...lines]=block.split('\n');
+        let period='';
+        const isSidebar=doc.documentElement.dataset.template?.startsWith('sidebar');
+        if(isSidebar) {
+          const datedTitle=title.match(/^(.*?)\s+[·|]\s+(\d{4}(?:\s*[-–—]\s*(?:\d{4}|present|current))?)$/i);
+          if(datedTitle) {
+            title=datedTitle[1];
+            period=datedTitle[2];
+          } else if(key==='education' && /^\d{4}(?:\s*[-–—]\s*(?:\d{4}|present|current))?$/i.test(lines[0]?.trim() || '')) {
+            period=lines.shift().trim();
+          }
+        }
         const article=doc.createElement('article');
         const heading=doc.createElement('h3');
-        heading.textContent=title;
+        if(period) {
+          heading.className='cvweb-entry-heading';
+          const label=doc.createElement('span');
+          label.className='cvweb-entry-label';
+          label.textContent=title;
+          const date=doc.createElement('span');
+          date.className='cvweb-entry-period';
+          date.textContent=period;
+          heading.append(label,date);
+        } else heading.textContent=title;
         article.append(heading);
         if(lines.length) {
           const text=doc.createElement('p');
