@@ -1,0 +1,84 @@
+import {CV_TEMPLATES} from './cv-templates.js';
+
+const grid=document.getElementById('templateGrid');
+const search=document.getElementById('templateSearch');
+const layout=document.getElementById('layoutFilter');
+const count=document.getElementById('templateCount');
+const cards=[];
+
+
+for (const family of new Map(CV_TEMPLATES.map(template=>[template.layout,template.family]))) {
+  const option=document.createElement('option');
+  option.value=family[0];
+  option.textContent=family[1];
+  layout.append(option);
+}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const observer='IntersectionObserver' in window && !reducedMotion.matches
+  ? new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if(entry.isIntersecting) {
+          entry.target.classList.remove('reveal-pending');
+          observer.unobserve(entry.target);
+        }
+      }
+    },{threshold:.05})
+  : null;
+for (const template of CV_TEMPLATES) {
+  const card=document.createElement('article');
+  card.className='template-card';
+  card.dataset.template=template.id;
+  const preview='editor.html?template='+template.id+'&preview=1';
+  // All sample markup and labels come from the bundled template catalogue.
+  card.innerHTML=`
+    <a class="template-art" href="${preview}" aria-label="Preview ${template.name}">
+      <div class="source-thumb">
+        <iframe loading="lazy" src="template-preview.html?template=${template.id}" title="${template.name} sample" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </a>
+    <div class="card-heading"><h3>${template.family}</h3><span class="color-name"><i style="background:${template.accent}" aria-hidden="true"></i>${template.color}</span></div>
+    <p>${template.description}</p>
+    <details class="design-credit"><summary>Design credit</summary><a class="source-credit" href="${template.sourceUrl}" target="_blank" rel="noopener noreferrer">Original template source ↗</a></details>
+    <div class="card-actions"><a href="${preview}">Preview</a><a class="use-template" href="editor.html?template=${template.id}">Use template <span aria-hidden="true">→</span></a></div>`;
+
+  grid.append(card);
+  cards.push({element:card,template});
+  if(observer) {
+    card.classList.add('reveal-pending');
+    observer.observe(card);
+  }
+}
+const previewSizes=new ResizeObserver(entries=>{
+  for(const {target} of entries) {
+    const frame=target.querySelector('iframe');
+    frame.style.transform='scale('+(target.clientWidth/794)+')';
+  }
+});
+for(const stage of document.querySelectorAll('.source-thumb'))previewSizes.observe(stage);
+function filterTemplates() {
+  const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let visible=0;
+  for(const {element,template} of cards) {
+    const text=(template.name+' '+template.description+' '+template.keywords).toLowerCase();
+    const matches=(!layout.value || template.layout===layout.value) && terms.every(term=>text.includes(term));
+    element.hidden=!matches;
+    if(matches)visible++;
+  }
+  count.textContent=visible+' of '+CV_TEMPLATES.length+' templates';
+  document.getElementById('noTemplates').hidden=visible!==0;
+}
+search.addEventListener('input',filterTemplates);
+layout.addEventListener('change',filterTemplates);
+document.getElementById('clearSearch').addEventListener('click',()=>{
+  search.value='';
+  layout.value='';
+  filterTemplates();
+  search.focus();
+});
+filterTemplates();
+reducedMotion.addEventListener('change',()=>{
+  if(reducedMotion.matches) {
+    observer?.disconnect();
+    for(const {element} of cards) element.classList.remove('reveal-pending');
+  }
+});

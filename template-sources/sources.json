@@ -1,0 +1,82 @@
+{
+  "01-minimalist": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/01-minimalist",
+    "license": "MIT"
+  },
+  "02-modern-sidebar": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/02-modern-sidebar",
+    "license": "MIT"
+  },
+  "03-creative-portfolio": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/03-creative-portfolio",
+    "license": "MIT"
+  },
+  "04-ats-friendly": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/04-ats-friendly",
+    "license": "MIT"
+  },
+  "05-developer-tech": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/05-developer-tech",
+    "license": "MIT"
+  },
+  "06-dark-mode": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/06-dark-mode",
+    "license": "MIT"
+  },
+  "07-timeline": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/07-timeline",
+    "license": "MIT"
+  },
+  "08-elegant-serif": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/08-elegant-serif",
+    "license": "MIT"
+  },
+  "09-corporate-professional": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/09-corporate-professional",
+    "license": "MIT"
+  },
+  "10-startup-founder": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/10-startup-founder",
+    "license": "MIT"
+  },
+  "11-academic-cv": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/11-academic-cv",
+    "license": "MIT"
+  },
+  "12-student-entry-level": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/12-student-entry-level",
+    "license": "MIT"
+  },
+  "13-executive": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/13-executive",
+    "license": "MIT"
+  },
+  "14-infographic": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/14-infographic",
+    "license": "MIT"
+  },
+  "15-gradient-colorful": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/15-gradient-colorful",
+    "license": "MIT"
+  },
+  "16-print-optimized": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/16-print-optimized",
+    "license": "MIT"
+  },
+  "17-two-column-compact": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/17-two-column-compact",
+    "license": "MIT"
+  },
+  "18-designer-visual": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/18-designer-visual",
+    "license": "MIT"
+  },
+  "19-freelancer-consultant": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/19-freelancer-consultant",
+    "license": "MIT"
+  },
+  "20-rtl-multilingual": {
+    "url": "https://github.com/awesome-resume-templates/html-resume-templates/tree/main/templates/20-rtl-multilingual",
+    "license": "MIT"
+  }
+}
