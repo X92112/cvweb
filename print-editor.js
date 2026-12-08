@@ -1,7 +1,8 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=9a4d06507b8f35be';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=9a4d06507b8f35be';
 
 const get = id => document.getElementById(id);
+const release = new URL(import.meta.url).searchParams.get('v') || 'development';
 const storageKey = 'cvweb.printable.v1';
 const params = new URLSearchParams(location.search);
 const previewOnly = params.get('preview') === '1';
@@ -33,6 +34,7 @@ let uploadingPhoto = false;
 let printing = false;
 let widthMode = false;
 let resizeRequest = 0;
+let frameLoadTimer;
 
 function syncPrintButton() {
     get('print').disabled = !ready || uploadingPhoto || printing;
@@ -93,6 +95,7 @@ for (const template of CV_TEMPLATES) {
 }
 async function selectTemplate(template) {
     const version = ++templateVersion;
+    clearTimeout(frameLoadTimer);
     ready = false;
     syncPrintButton();
     get('previewFailure').hidden = true;
@@ -102,14 +105,15 @@ async function selectTemplate(template) {
     draft.template = template.id;
     get('templateChoice').value = template.id;
     get('previewName').textContent = template.name;
-    get('useTemplate').href = 'editor.html?template=' + template.id;
+    get('useTemplate').href = 'editor.html?template=' + template.id + '&v=' + encodeURIComponent(release);
     get('sourceCredit').href = template.sourceUrl;
     try {
         const html = await renderedSource(template,draft);
         if (version !== templateVersion) return;
         frame.onload = () => {
             if (version !== templateVersion ||
-                frame.contentDocument.documentElement.dataset.template !== template.id) return;
+                frame.contentDocument.documentElement.dataset.editorLoadVersion !== String(version)) return;
+            clearTimeout(frameLoadTimer);
             ready = true;
             frame.dataset.template = template.id;
             frame.style.visibility = 'visible';
@@ -119,7 +123,18 @@ async function selectTemplate(template) {
             syncPrintButton();
             if (!previewOnly) save();
         };
-        frame.srcdoc = html;
+        // The editor owns this marker even when an older renderer is cached.
+        const doc = new DOMParser().parseFromString(html,'text/html');
+        doc.documentElement.dataset.editorLoadVersion = String(version);
+        frame.srcdoc = '<!doctype html>\n' + doc.documentElement.outerHTML;
+        frameLoadTimer = setTimeout(() => {
+            if (version !== templateVersion || ready) return;
+            ++templateVersion;
+            get('previewLoading').hidden = true;
+            get('previewError').textContent = 'The preview took too long to load. Please retry.';
+            get('previewFailure').hidden = false;
+            stage.setAttribute('aria-busy','false');
+        },20000);
     } catch {
         if (version !== templateVersion) return;
         get('previewLoading').hidden = true;
@@ -145,7 +160,7 @@ for (const [id,label] of fields) {
 }
 get('templateChoice').onchange = () => {
     selectTemplate(findTemplate(get('templateChoice').value));
-    history.replaceState(null,'','editor.html?template=' + draft.template);
+    history.replaceState(null,'','editor.html?template=' + draft.template + '&v=' + encodeURIComponent(release));
     if (!previewOnly) save();
 };
 get('retryPreview').onclick = () => selectTemplate(findTemplate(get('templateChoice').value));
@@ -244,6 +259,12 @@ new ResizeObserver(() => {
     previewWidth = preview.clientWidth;
     scheduleResize();
 }).observe(preview);
-addEventListener('resize',scheduleResize);
+function syncMobileControls() {
+    document.querySelector('.mobile-view-switch').hidden =
+        previewOnly || !matchMedia('(max-width:720px)').matches;
+    scheduleResize();
+}
+addEventListener('resize',syncMobileControls);
+syncMobileControls();
 if (previewOnly) document.body.classList.add('preview-only');
 selectTemplate(findTemplate(params.get('template')) || findTemplate(draft.template) || findTemplate('sidebar'));

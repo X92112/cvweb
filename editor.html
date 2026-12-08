@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CV.WEB — Printable CV maker</title>
-<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="editor.css?v=9a4d06507b8f35be">
 </head>
 <body>
 <header>
   <a class="brand" href="./">CV<b>.</b>WEB</a>
   <nav aria-label="Editor navigation">
     <a href="./#templates">Templates</a>
-    <a class="preview-use" id="useTemplate" href="editor.html">Use this template</a>
+    <a class="preview-use" id="useTemplate" href="editor.html?v=9a4d06507b8f35be">Use this template</a>
     <button id="print" disabled>Print / Save PDF</button>
   </nav>
 </header>
-<div class="mobile-view-switch" role="group" aria-label="Editor view">
+<div class="mobile-view-switch" hidden role="group" aria-label="Editor view">
   <button id="editMode" aria-pressed="true" aria-controls="editorPanel">Edit details</button>
   <button id="previewMode" aria-pressed="false" aria-controls="previewPanel">Preview CV</button>
 </div>
@@ -55,6 +55,6 @@
     </p>
   </section>
 </main>
-<script type="module" src="print-editor.js"></script>
+<script type="module" src="print-editor.js?v=9a4d06507b8f35be"></script>
 </body>
 </html>

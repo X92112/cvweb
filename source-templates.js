@@ -1,7 +1,10 @@
-import {findTemplate} from './cv-templates.js';
+import {findTemplate} from './cv-templates.js?v=9a4d06507b8f35be';
 
+const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const sourceCache=new Map();
-export const PHOTO_PLACEHOLDER=new URL('./assets/avatar-placeholder.png',import.meta.url).href;
+const placeholderURL=new URL('./assets/avatar-placeholder.png',import.meta.url);
+placeholderURL.searchParams.set('v',release);
+export const PHOTO_PLACEHOLDER=placeholderURL.href;
 export const SAMPLE_CV={
   photo:PHOTO_PLACEHOLDER,
   name:'Dara Lim',role:'Operations manager',
@@ -15,7 +18,7 @@ export const SAMPLE_CV={
 };
 export async function sourceDocument(template) {
   if(!sourceCache.has(template.sourceFolder)) {
-    sourceCache.set(template.sourceFolder,fetch('template-sources/'+template.sourceFolder+'.html',{signal:AbortSignal.timeout(20000)}).then(response=>{
+    sourceCache.set(template.sourceFolder,fetch('template-sources/'+template.sourceFolder+'.html?v='+encodeURIComponent(release),{signal:AbortSignal.timeout(20000)}).then(response=>{
       if(!response.ok)throw new Error('The template could not be loaded.');
       return response.text();
     }).catch(error=>{sourceCache.delete(template.sourceFolder);throw error}));

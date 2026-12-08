@@ -1,5 +1,6 @@
-import {CV_TEMPLATES} from './cv-templates.js';
+import {CV_TEMPLATES} from './cv-templates.js?v=9a4d06507b8f35be';
 
+const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const grid=document.getElementById('templateGrid');
 const search=document.getElementById('templateSearch');
 const layout=document.getElementById('layoutFilter');
@@ -28,18 +29,18 @@ for (const template of CV_TEMPLATES) {
   const card=document.createElement('article');
   card.className='template-card';
   card.dataset.template=template.id;
-  const preview='editor.html?template='+template.id+'&preview=1';
+  const preview='editor.html?template='+template.id+'&preview=1&v='+encodeURIComponent(release);
   // All sample markup and labels come from the bundled template catalogue.
   card.innerHTML=`
     <a class="template-art" href="${preview}" aria-label="Preview ${template.name}">
       <div class="source-thumb">
-        <iframe loading="lazy" src="template-preview.html?template=${template.id}" title="${template.name} sample" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>
+        <iframe loading="lazy" src="template-preview.html?template=${template.id}&amp;v=${release}" title="${template.name} sample" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>
       </div>
     </a>
     <div class="card-heading"><h3>${template.family}</h3><span class="color-name"><i style="background:${template.accent}" aria-hidden="true"></i>${template.color}</span></div>
     <p>${template.description}</p>
     <details class="design-credit"><summary>Design credit</summary><a class="source-credit" href="${template.sourceUrl}" target="_blank" rel="noopener noreferrer">Original template source ↗</a></details>
-    <div class="card-actions"><a href="${preview}">Preview</a><a class="use-template" href="editor.html?template=${template.id}">Use template <span aria-hidden="true">→</span></a></div>`;
+    <div class="card-actions"><a href="${preview}">Preview</a><a class="use-template" href="editor.html?template=${template.id}&amp;v=${release}">Use template <span aria-hidden="true">→</span></a></div>`;
 
   grid.append(card);
   cards.push({element:card,template});
