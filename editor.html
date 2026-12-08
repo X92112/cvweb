@@ -1,9 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CV.WEB — Printable CV maker</title>
-<link rel="stylesheet" href="editor.css"></head><body><header><a class="brand" href="./">CV<b>.</b>WEB</a><nav aria-label="Editor navigation"><a href="./#templates">Templates</a><a class="preview-use" id="useTemplate" href="editor.html">Use this template</a><button id="print">Print / Save PDF</button></nav></header>
-<main><div class="editor"><h1>Create your CV</h1><p>Add your details and photo. Your draft saves in this browser as you work.</p><label for="templateChoice">CV template</label><select id="templateChoice"></select><div class="portrait-editor"><label for="photo">Portrait photo</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"><img id="photoThumb" alt="Current CV portrait" hidden><p id="photoHint"></p><div class="photo-actions"><button id="remove" hidden>Remove photo</button></div></div><div id="fields"></div><p id="status" role="status"></p></div>
-<section class="source-preview" aria-label="Live CV preview">
-<p id="previewError" role="alert" hidden></p>
-<div id="previewStage" class="source-stage"><iframe id="cvFrame" title="Live CV preview" sandbox="allow-same-origin allow-modals"></iframe></div>
-<p><a id="sourceCredit" target="_blank" rel="noopener noreferrer">Original template source ↗</a> · <a href="template-sources/LICENSE.txt">MIT license</a></p>
-</section></main>
-<script type="module" src="print-editor.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV.WEB — Printable CV maker</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./">CV<b>.</b>WEB</a>
+  <nav aria-label="Editor navigation">
+    <a href="./#templates">Templates</a>
+    <a class="preview-use" id="useTemplate" href="editor.html">Use this template</a>
+    <button id="print" disabled>Print / Save PDF</button>
+  </nav>
+</header>
+<div class="mobile-view-switch" role="group" aria-label="Editor view">
+  <button id="editMode" aria-pressed="true" aria-controls="editorPanel">Edit details</button>
+  <button id="previewMode" aria-pressed="false" aria-controls="previewPanel">Preview CV</button>
+</div>
+<main>
+  <section class="editor" id="editorPanel" aria-labelledby="editorHeading">
+    <h1 id="editorHeading">Create your CV</h1>
+    <p>Add your details and photo. Your draft saves in this browser as you work.</p>
+    <p id="status" role="status"></p>
+    <label for="templateChoice">CV template</label>
+    <select id="templateChoice"></select>
+    <details class="portrait-editor">
+      <summary>Profile photo</summary>
+      <label for="photo">Choose a PNG, JPEG, or WebP photo, up to 12 MB</label>
+      <input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+      <img id="photoThumb" alt="Current CV portrait" hidden>
+      <p id="photoHint"></p>
+      <div class="photo-actions"><button id="remove" hidden>Remove photo</button></div>
+    </details>
+    <div id="fields"></div>
+  </section>
+  <section class="source-preview" id="previewPanel" aria-label="Live CV preview">
+    <div class="preview-toolbar">
+      <span id="previewName">Live preview</span>
+      <button id="previewZoom" aria-pressed="false">Fit width</button>
+    </div>
+    <p id="previewLoading" role="status">Loading your template…</p>
+    <div class="preview-failure" hidden id="previewFailure">
+      <p id="previewError" role="alert"></p>
+      <button id="retryPreview">Retry preview</button>
+    </div>
+    <div id="previewStage" class="source-stage" aria-busy="true">
+      <iframe id="cvFrame" title="Live CV preview" sandbox="allow-same-origin allow-modals"></iframe>
+    </div>
+    <p class="source-caption">
+      <a id="sourceCredit" target="_blank" rel="noopener noreferrer">Original template source ↗</a>
+      · <a href="template-sources/LICENSE.txt">MIT license</a>
+    </p>
+  </section>
+</main>
+<script type="module" src="print-editor.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ export const SAMPLE_CV={
 };
 export async function sourceDocument(template) {
   if(!sourceCache.has(template.sourceFolder)) {
-    sourceCache.set(template.sourceFolder,fetch('template-sources/'+template.sourceFolder+'.html').then(response=>{
+    sourceCache.set(template.sourceFolder,fetch('template-sources/'+template.sourceFolder+'.html',{signal:AbortSignal.timeout(20000)}).then(response=>{
       if(!response.ok)throw new Error('The template could not be loaded.');
       return response.text();
     }).catch(error=>{sourceCache.delete(template.sourceFolder);throw error}));
@@ -23,6 +23,7 @@ export async function sourceDocument(template) {
   const html=await sourceCache.get(template.sourceFolder);
   const doc=new DOMParser().parseFromString(html,'text/html');
   doc.title=template.name+' · CV.WEB';
+  doc.documentElement.dataset.template=template.id;
   const sidebar=doc.querySelector('#sidebar');
   if(template.sourceFolder==='02-modern-sidebar') {
     const header=doc.querySelector('#resume-header');
@@ -62,6 +63,7 @@ export async function sourceDocument(template) {
     #sidebar #resume-header h1{color:var(--color-primary-contrast,#fff)}
     .hero#resume-header h1{color:var(--color-primary-contrast,#fff)}
     section{break-inside:auto!important}
+    .grid-row.cvweb-single-column{grid-template-columns:minmax(0,1fr)!important}
     @media screen{
       body{width:794px;min-height:1123px;max-width:794px;margin:0}
       .page{min-height:1123px}
@@ -103,6 +105,9 @@ export async function sourceDocument(template) {
 }
 export function updateSourceDocument(doc,draft) {
   doc.documentElement.dir='auto';
+  doc.title=(typeof draft.name==='string' && draft.name.trim() ? draft.name.trim() : 'Your name')+' — CV';
+  const columns=[...doc.querySelectorAll('.grid-row > main,.grid-row > aside,.grid-row > .grid-narrow,.grid-row > .grid-wide,.grid-row > .col')];
+  for(const column of columns)column.hidden=false;
   for(const field of doc.querySelectorAll('[data-field]')) {
     const key=field.dataset.field;
     const value=typeof draft[key]==='string'?draft[key]:'';
@@ -110,7 +115,7 @@ export function updateSourceDocument(doc,draft) {
       const photo=value===PHOTO_PLACEHOLDER || value.startsWith('data:image/') ? value : PHOTO_PLACEHOLDER;
       field.dataset.placeholder=String(photo===PHOTO_PLACEHOLDER);
       field.hidden=false;
-      field.src=photo;
+      if(field.getAttribute('src')!==photo)field.src=photo;
       continue;
     }
     field.replaceChildren();
@@ -139,6 +144,15 @@ export function updateSourceDocument(doc,draft) {
     const section=field.closest('section');
     if(section)section.hidden=!value.trim();
     else if(key!=='name')field.hidden=!value.trim();
+  }
+  for(const column of columns) {
+    const hasContent=[...column.querySelectorAll('[data-field]')].some(field=>
+      !field.closest('[hidden]') && (field.dataset.field==='photo' || field.textContent.trim())
+    );
+    column.hidden=!hasContent;
+  }
+  for(const row of doc.querySelectorAll('.grid-row')) {
+    row.classList.toggle('cvweb-single-column',[...row.children].filter(child=>!child.hidden).length<=1);
   }
 }
 export async function renderedSource(template,draft) {

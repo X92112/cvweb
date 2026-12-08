@@ -44,3 +44,31 @@ main{grid-template-columns:1fr;padding:24px 20px;gap:32px}
 #status{position:static}
 }
 @media print{header,.editor,.source-preview>p{display:none}main{display:block;padding:0}.source-stage{border:0;box-shadow:none}}
+
+/* Keep the whole CV visible while leaving the form accessible. */
+.editor{max-height:calc(100svh - 140px)}
+.editor>p#status{position:static;border:0;padding:0;margin:0 0 12px;min-height:20px;font-size:12px}
+.portrait-editor{margin:20px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.portrait-editor summary{font-weight:600;font-size:13px;cursor:pointer;min-height:28px;padding-block:4px}
+.source-preview{position:sticky;top:24px;display:flex;flex-direction:column;align-items:center}
+.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;align-self:stretch;margin-bottom:12px}
+.preview-toolbar>span{font-size:13px;font-weight:600}
+.preview-toolbar button{font-size:12px;padding:6px 12px;min-height:36px}
+.source-stage{min-height:0;flex:none;max-width:100%}
+.source-caption{margin:10px 0 0;align-self:stretch}
+.preview-failure{align-self:stretch;background:white;border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.preview-failure p{margin:0 0 12px}
+#previewLoading{align-self:stretch;margin:0 0 12px}
+.mobile-view-switch{display:none}
+@media(max-width:720px){
+.editor{max-height:none;overflow:visible}
+.source-preview{position:static}
+.mobile-view-switch{display:flex;margin:16px 20px 0;gap:8px}
+.mobile-view-switch button{flex:1}
+.mobile-view-switch button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+body:not(.preview-only):not([data-mobile-view=preview]) .source-preview{display:none}
+body[data-mobile-view=preview] .editor{display:none}
+body.preview-only .mobile-view-switch{display:none}
+}
+
+@media(max-width:720px){#previewZoom{display:none}}
