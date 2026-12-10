@@ -1,11 +1,17 @@
-import {CV_TEMPLATES} from '../cv-templates.js?v=b608e697df7d1723';
+import {CV_TEMPLATES} from '../cv-templates.js?v=22fdc3a0dadaa520';
 
 // Presentation only: the existing editor still creates, saves and renders every field.
 const get=id=>document.getElementById(id);
 const previewOnly=new URLSearchParams(location.search).get('preview')==='1';
+const printReady=previewOnly && new URLSearchParams(location.search).get('print')==='1';
 if(previewOnly) {
   document.body.classList.add('preview-only');
   get('previewActions').append(get('print'));
+}
+if(printReady) {
+  document.body.classList.add('print-ready');
+  get('useTemplate').textContent='Back to editing';
+  get('useTemplateMain').textContent='Back to editing';
 }
 
 function groupFields() {
@@ -44,9 +50,9 @@ function syncMetadata() {
   const index=CV_TEMPLATES.findIndex(template=>template.id===get('templateChoice').value);
   if(index<0)return;
   const template=CV_TEMPLATES[index];
-  get('templateNumber').textContent='Template '+String(index+1).padStart(3,'0');
-  get('templateTitle').textContent=template.name;
-  get('templateDescription').textContent=template.description;
+  get('templateNumber').textContent=printReady?'Print preview':'Template '+String(index+1).padStart(3,'0');
+  get('templateTitle').textContent=printReady?(get('name').value.trim() || 'Your CV'):template.name;
+  get('templateDescription').textContent=printReady?'Review your CV, then choose Print / Save PDF.':template.description;
   get('templateTags').replaceChildren(...[template.family,'Photo','A4'].map(text=>{
     const tag=document.createElement('span');tag.textContent=text;return tag;
   }));
@@ -60,7 +66,7 @@ function syncMetadata() {
     get(id).href=url.href;
     get(id).setAttribute('aria-label',(offset<0?'Previous':'Next')+' template: '+neighbour.name);
   }
-  if(previewOnly)document.title=template.name+' — CV.WEB';
+  if(previewOnly)document.title=(printReady?'Print your CV':template.name)+' — CV.WEB';
 }
 
 function initialize() {

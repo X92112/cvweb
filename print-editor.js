@@ -1,6 +1,7 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=b608e697df7d1723';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=b608e697df7d1723';
-import {requestPrintAd} from './assets/cvw-print-ad.js?v=b608e697df7d1723';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=22fdc3a0dadaa520';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=22fdc3a0dadaa520';
+import {requestPrintAd} from './assets/cvw-print-ad.js?v=22fdc3a0dadaa520';
+import {createPrintSnapshot,readPrintSnapshot} from './assets/cvw-print-state.js?v=22fdc3a0dadaa520';
 
 const get = id => document.getElementById(id);
 const release = new URL(import.meta.url).searchParams.get('v') || 'development';
@@ -8,7 +9,11 @@ const storageKey = 'cvweb.printable.v1';
 const params = new URLSearchParams(location.search);
 const previewOnly = params.get('preview') === '1';
 let draft = {};
-try {
+const snapshotRequested = previewOnly && params.get('print') === '1' && params.has('printDraft');
+const snapshot = snapshotRequested ? readPrintSnapshot(params.get('printDraft')) : null;
+const snapshotMissing = snapshotRequested && !snapshot;
+if (snapshot) draft = snapshot;
+else if (!snapshotMissing) try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved && typeof saved === 'object' && !Array.isArray(saved)) draft = saved;
 } catch {}
@@ -20,7 +25,7 @@ const fields = [
     ['languages','Languages'], ['references','References']
 ];
 for (const [id] of fields) {
-    if (typeof draft[id] !== 'string') draft[id] = SAMPLE_CV[id];
+    if (typeof draft[id] !== 'string') draft[id] = snapshotMissing ? '' : SAMPLE_CV[id];
 }
 if (typeof draft.photo !== 'string' || !/^data:image\/(png|jpeg|webp);base64,/.test(draft.photo)) {
     draft.photo = PHOTO_PLACEHOLDER;
@@ -254,7 +259,9 @@ async function printCV() {
 }
 function requestPrint() {
     if (!ready || uploadingPhoto || printing) return;
-    return requestPrintAd(printCV,{name:draft.name,trigger:get('print')});
+    return requestPrintAd(printCV,{
+        name:draft.name,trigger:get('print'),prepareNavigation:()=>createPrintSnapshot(draft)
+    });
 }
 get('print').onclick = requestPrint;
 document.addEventListener('keydown',event => {
@@ -285,4 +292,10 @@ function syncMobileControls() {
 addEventListener('resize',syncMobileControls);
 syncMobileControls();
 if (previewOnly) document.body.classList.add('preview-only');
-selectTemplate(findTemplate(params.get('template')) || findTemplate(draft.template) || findTemplate('sidebar'));
+if (snapshotMissing) {
+    get('previewLoading').hidden = true;
+    get('previewError').textContent = 'This print preview could not be restored. Return to the editor tab and print again.';
+    get('previewFailure').hidden = false;
+    get('retryPreview').hidden = true;
+    stage.setAttribute('aria-busy','false');
+} else selectTemplate(findTemplate(params.get('template')) || findTemplate(draft.template) || findTemplate('sidebar'));

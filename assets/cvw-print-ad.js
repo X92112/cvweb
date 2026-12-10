@@ -1,60 +1,62 @@
-const cooldownKey='cvw_last_print_ad';
-const cooldown=3*60*1000;
-let lastShown=0;
 let active=false;
 
-function recentlyShown() {
-  try {lastShown=Math.max(lastShown,Number(localStorage.getItem(cooldownKey))||0);}catch{}
-  const elapsed=Date.now()-lastShown;
-  return elapsed>=0 && elapsed<cooldown;
-}
-
-/** Gate the existing native-print callback without touching the CV document. */
-export async function requestPrintAd(print,{name='',trigger=document.activeElement}={}) {
+/** Google may serve a vignette on this genuine navigation. It owns the ad's
+ * duration and closing controls; the application does not time or embed it. */
+export function requestPrintAd(print,{name='',trigger=document.activeElement,prepareNavigation}={}) {
+  const params=new URLSearchParams(location.search);
+  if(params.get('preview')==='1' && params.get('print')==='1')return print();
   if(active)return;
   const dialog=document.getElementById('cvwPrintDialog');
-  if(!dialog || recentlyShown())return print();
+  const template=document.getElementById('cvFrame')?.dataset.template;
+  if(!dialog || !template || typeof dialog.showModal!=='function')return print();
+  const snapshot=prepareNavigation?.();
+  if(!snapshot)return print();
   active=true;
-  lastShown=Date.now();
-  try {localStorage.setItem(cooldownKey,String(lastShown));}catch{}
   const get=id=>document.getElementById(id);
-  const continueButton=get('cvwAdContinue');
+  const continueLink=get('cvwAdContinue');
   const cancelButton=get('cvwAdCancel');
-  const ring=dialog.querySelector('.cvw-countdown');
+  const destination=new URL('editor.html',location.href);
+  destination.searchParams.set('template',template);
+  destination.searchParams.set('preview','1');
+  destination.searchParams.set('print','1');
+  destination.searchParams.set('printDraft',snapshot);
+  if(params.has('v'))destination.searchParams.set('v',params.get('v'));
+  continueLink.href=destination.href;
   const fileName=name.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,'').slice(0,80)||'My-CV';
   get('cvwAdFile').textContent=fileName+'.pdf · A4';
-  get('cvwAdSeconds').textContent='5';
-  get('cvwAdAnnouncement').textContent='Print will open in five seconds. Cancel to stay in the editor.';
-  continueButton.disabled=true;
-  continueButton.textContent='Continue in 5s';
-  ring.classList.remove('is-running');
+  get('cvwAdAnnouncement').textContent='Continue to your print preview, or cancel to keep editing.';
   const origin=trigger instanceof HTMLElement?trigger:null;
-
   return new Promise(resolve=>{
     let finished=false;
-    let timer;
-    let deadline;
-    const finish=async shouldPrint=>{
+    let closeTask;
+    const finish=(restoreFocus=true)=>{
       if(finished)return;
       finished=true;
-      clearInterval(timer);
+      clearTimeout(closeTask);
       dialog.removeEventListener('cancel',onCancel);
       dialog.removeEventListener('keydown',onKeydown);
       dialog.removeEventListener('close',onClose);
-      continueButton.removeEventListener('click',onContinue);
+      continueLink.removeEventListener('click',onContinue);
+      continueLink.removeEventListener('auxclick',onContinue);
       cancelButton.removeEventListener('click',onCancel);
-      ring.classList.remove('is-running');
       dialog.close();
-      try {if(shouldPrint)await print();}
-      finally {
-        active=false;
-        if(origin?.isConnected)origin.focus({preventScroll:true});
-        resolve();
-      }
+      active=false;
+      if(restoreFocus && origin?.isConnected)origin.focus({preventScroll:true});
+      resolve();
     };
-    const onCancel=event=>{event.preventDefault();void finish(false);};
-    const onClose=()=>void finish(false);
-    const onContinue=()=>{if(!continueButton.disabled)void finish(true);};
+    const onCancel=event=>{event.preventDefault();finish();};
+    const onClose=()=>finish();
+    const onContinue=event=>{
+      if(event.button===1 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        // A new tab may not inherit this tab's private session snapshot.
+        event.preventDefault();finish(false);void print();return;
+      }
+      if(event.button!==0)return;
+      // Preserve the real click/default navigation for Google's tag. Close our
+      // native modal after click propagation so Google's controls aren't inert.
+      // This task neither times nor dismisses Google's ad.
+      closeTask=setTimeout(()=>finish(false),0);
+    };
     const onKeydown=event=>{
       if(event.key!=='Tab')return;
       const controls=[...dialog.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),[tabindex="0"]')].filter(element=>element.getClientRects().length);
@@ -69,18 +71,10 @@ export async function requestPrintAd(print,{name='',trigger=document.activeEleme
     dialog.addEventListener('cancel',onCancel);
     dialog.addEventListener('close',onClose);
     dialog.addEventListener('keydown',onKeydown);
-    continueButton.addEventListener('click',onContinue);
+    continueLink.addEventListener('click',onContinue);
+    continueLink.addEventListener('auxclick',onContinue);
     cancelButton.addEventListener('click',onCancel);
     dialog.showModal();
     cancelButton.focus();
-    // A monotonic deadline avoids extending the countdown when the tab is throttled.
-    deadline=performance.now()+5000;
-    requestAnimationFrame(()=>{if(!finished)ring.classList.add('is-running');});
-    timer=setInterval(()=>{
-      const seconds=Math.max(0,Math.ceil((deadline-performance.now())/1000));
-      get('cvwAdSeconds').textContent=String(seconds);
-      continueButton.textContent=seconds?'Continue in '+seconds+'s':'Continue';
-      if(!seconds){continueButton.disabled=false;void finish(true);}
-    },100);
   });
 }
