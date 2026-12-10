@@ -150,6 +150,13 @@
 .cvw-shell .preview-actions{display:flex;flex-direction:column;gap:12px}
 .cvw-shell .preview-actions #print{background:transparent;color:var(--ink);font-weight:400}
 .cvw-shell .preview-actions #print:hover{background:var(--ink);color:var(--paper)}
+.cvw-shell #pdfHelp{font-size:12px;margin:0 24px 16px;color:var(--muted)}
+.cvw-shell #pdfStatus{font-size:13px;margin:0 24px 16px;color:var(--muted)}
+.cvw-shell #pdfStatus:empty{display:none}
+.cvw-shell #pdfResult{margin:0 24px 24px;padding:16px;border:1px solid var(--rule);background:var(--sheet);overflow-wrap:anywhere}
+.cvw-shell #pdfResult a{display:inline-flex;align-items:center;min-height:44px;margin-right:20px}
+.cvw-shell #pdfResult p{font-size:13px;margin:8px 0 0}
+.cvw-shell.print-ready .preview-actions #downloadPDF{order:-1}
 .cvw-shell.print-ready .template-tags,.cvw-shell.print-ready .template-neighbours{display:none}
 .cvw-shell.print-ready .preview-actions #print{order:0;background:var(--ink);color:var(--paper)}
 .cvw-shell.print-ready .preview-actions #useTemplateMain{order:1;background:transparent;color:var(--ink)}
@@ -203,6 +210,7 @@
  .cvw-shell .faq{grid-template-columns:1fr;gap:24px;padding-block:44px 64px}.cvw-shell .faq summary{font-size:25px;gap:14px;padding-block:20px}.cvw-shell .faq summary .mono{font-size:10px}.cvw-shell .faq details>p{margin-inline:32px 10px;font-size:14px}
  .cvw-shell .site-footer{padding-top:40px}.cvw-shell .footer-top{flex-direction:column;gap:28px}.cvw-shell .footer-wordmark{font-size:64px}.cvw-shell .footer-top nav{gap:6px}.cvw-shell .footer-credit{font-size:10px;line-height:1.9}
  .cvw-shell .editor-header{padding:16px 20px;align-items:center;flex-wrap:wrap;gap:16px;min-height:80px}.cvw-shell .editor-header nav{display:contents}.cvw-shell .editor-header #print{margin-left:auto;font-size:12px;min-height:44px;padding:10px 14px}.cvw-shell .template-control{width:100%;order:2;gap:16px}.cvw-shell #templateChoice{width:auto;flex:1;min-width:0;font-size:12px}.cvw-shell .template-control label{font-size:12px}.cvw-shell #status{order:3;width:100%;max-width:none;font-size:12px}.cvw-shell #previewZoom{display:none}
+ .cvw-shell .editor-header #downloadPDF{order:4;width:100%}
  .cvw-shell .mobile-view-switch{display:flex}.cvw-shell .workspace{display:block}.cvw-shell .editor{padding:32px 24px 48px}.cvw-shell .editor h1{font-size:44px}.cvw-shell .editor-intro{max-width:none}.cvw-shell .source-preview{border-left:0;padding:20px 0 30px;min-height:calc(100dvh - 220px)}.cvw-shell .preview-toolbar,.cvw-shell .source-caption,.cvw-shell #previewLoading,.cvw-shell .preview-failure{margin-inline:20px}.cvw-shell .source-stage{max-width:100%}
  .cvw-shell:not(.preview-only)[data-mobile-view=preview] .editor{display:none}.cvw-shell:not(.preview-only):not([data-mobile-view=preview]) .preview-desk{display:none}.cvw-shell .preview-desk{border:0}
  .cvw-shell.preview-only .workspace{display:flex;flex-direction:column;width:100%;gap:32px;padding:32px 0 0}.cvw-shell.preview-only .preview-info{width:100%;padding:0 24px}.cvw-shell.preview-only .preview-desk{width:100%}.cvw-shell.preview-only #templateTitle{font-size:56px}.cvw-shell.preview-only .back-link{margin-bottom:20px}.cvw-shell.preview-only .source-preview{width:100%;padding:20px 0 28px}.cvw-shell.preview-only .editor-header{gap:12px;flex-wrap:nowrap}.cvw-shell.preview-only .preview-templates{font-size:11px;margin-left:auto}.cvw-shell.preview-only .preview-use{font-size:11px;padding:10px 12px;gap:5px}.cvw-shell.preview-only .brand{font-size:18px;gap:6px}.cvw-shell.preview-only .brand svg{width:23px;height:23px}
@@ -210,6 +218,6 @@
 }
 @media(prefers-reduced-motion:reduce){.cvw-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cvw-shell .template-card.reveal-pending{opacity:1;transform:none}}
 @media print{
- .cvw-shell{background:white;margin:0}.cvw-shell .top,.cvw-shell .editor-header,.cvw-shell .editor,.cvw-shell .preview-info,.cvw-shell .mobile-view-switch,.cvw-shell .preview-toolbar,.cvw-shell .source-caption,.cvw-shell #previewLoading,.cvw-shell .preview-failure,.cvw-shell .cvw-print-dialog,.cvw-shell .site-footer,.cvw-shell .skip{display:none!important}
+ .cvw-shell{background:white;margin:0}.cvw-shell .top,.cvw-shell .editor-header,.cvw-shell .editor,.cvw-shell .preview-info,.cvw-shell .mobile-view-switch,.cvw-shell .preview-toolbar,.cvw-shell .source-caption,.cvw-shell #previewLoading,.cvw-shell .preview-failure,.cvw-shell .cvw-print-dialog,.cvw-shell .site-footer,.cvw-shell .skip,.cvw-shell #pdfStatus,.cvw-shell #pdfResult,.cvw-shell #pdfHelp{display:none!important}
  .cvw-shell .cvw-print-dialog::backdrop{display:none!important}.cvw-shell .workspace,.cvw-shell .source-preview{display:block!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;background:white!important}.cvw-shell .source-stage{box-shadow:none;overflow:visible;margin:0}.cvw-shell #cvFrame{transform:none!important}
 }

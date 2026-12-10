@@ -1,7 +1,8 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=22fdc3a0dadaa520';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=22fdc3a0dadaa520';
-import {requestPrintAd} from './assets/cvw-print-ad.js?v=22fdc3a0dadaa520';
-import {createPrintSnapshot,readPrintSnapshot} from './assets/cvw-print-state.js?v=22fdc3a0dadaa520';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=5869a33c91b28532';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=5869a33c91b28532';
+import {requestPrintAd} from './assets/cvw-print-ad.js?v=5869a33c91b28532';
+import {createPrintSnapshot,readPrintSnapshot} from './assets/cvw-print-state.js?v=5869a33c91b28532';
+import {createCVPDF,offerPDF} from './assets/cvw-download-pdf.js?v=5869a33c91b28532';
 
 const get = id => document.getElementById(id);
 const release = new URL(import.meta.url).searchParams.get('v') || 'development';
@@ -44,6 +45,7 @@ let frameLoadTimer;
 
 function syncPrintButton() {
     get('print').disabled = !ready || uploadingPhoto || printing;
+    get('downloadPDF').disabled = !ready || uploadingPhoto || printing;
 }
 function resizePreview() {
     if (!ready || preview.clientWidth === 0) return;
@@ -264,6 +266,33 @@ function requestPrint() {
     });
 }
 get('print').onclick = requestPrint;
+let releasePDF;
+async function downloadPDF() {
+    if (!ready || uploadingPhoto || printing) return;
+    showMobileView('preview');
+    const document = frame.contentDocument;
+    const name = draft.name;
+    printing = true;
+    syncPrintButton();
+    get('pdfStatus').textContent = 'Preparing your PDF…';
+    try {
+        const file = await createCVPDF(document,{name,progress:message=>get('pdfStatus').textContent=message});
+        releasePDF?.();
+        releasePDF = offerPDF(file,get('pdfResult'));
+        get('pdfStatus').textContent = 'Your PDF is ready. Use Save or Open PDF below if it did not download.';
+    } catch {
+        get('pdfStatus').textContent = 'Could not create the PDF. Try again, or use Print / Save PDF.';
+    } finally {
+        printing = false;
+        syncPrintButton();
+    }
+}
+get('downloadPDF').onclick = () => {
+    if (!ready || uploadingPhoto || printing) return;
+    return requestPrintAd(downloadPDF,{
+        name:draft.name,trigger:get('downloadPDF'),prepareNavigation:()=>createPrintSnapshot(draft)
+    });
+};
 document.addEventListener('keydown',event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'p') {
         event.preventDefault();

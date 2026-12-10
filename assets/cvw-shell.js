@@ -1,4 +1,4 @@
-import {CV_TEMPLATES} from '../cv-templates.js?v=22fdc3a0dadaa520';
+import {CV_TEMPLATES} from '../cv-templates.js?v=5869a33c91b28532';
 
 // Presentation only: the existing editor still creates, saves and renders every field.
 const get=id=>document.getElementById(id);
@@ -7,6 +7,7 @@ const printReady=previewOnly && new URLSearchParams(location.search).get('print'
 if(previewOnly) {
   document.body.classList.add('preview-only');
   get('previewActions').append(get('print'));
+  get('previewActions').prepend(get('downloadPDF'));
 }
 if(printReady) {
   document.body.classList.add('print-ready');

@@ -1,4 +1,4 @@
-import {CV_TEMPLATES} from './cv-templates.js?v=22fdc3a0dadaa520';
+import {CV_TEMPLATES} from './cv-templates.js?v=5869a33c91b28532';
 
 const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const grid=document.getElementById('templateGrid');
