@@ -1,4 +1,4 @@
-import {CV_TEMPLATES} from './cv-templates.js?v=52c7bfa9354ca8c3';
+import {CV_TEMPLATES} from './cv-templates.js?v=2efaae5b4c023692';
 
 const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const grid=document.getElementById('templateGrid');
@@ -41,7 +41,6 @@ for (const template of CV_TEMPLATES) {
     </a>
     <div class="card-heading"><span class="card-number">${String(cards.length+1).padStart(3,'0')}</span><h3>${template.name}</h3><span class="color-name"><i style="background:${template.accent}" aria-hidden="true"></i>${template.color}</span></div>
     <p>${template.description}</p>
-    <details class="design-credit"><summary>Design credit</summary><a class="source-credit" href="${template.sourceUrl}" target="_blank" rel="noopener noreferrer">Original template source ↗</a></details>
     <div class="card-actions"><a href="${preview}">Preview</a><a class="use-template" href="editor.html?template=${template.id}&amp;v=${release}">Use template <span aria-hidden="true">→</span></a></div>`;
 
   grid.append(card);

@@ -132,7 +132,18 @@ body{width:794px;max-width:794px}
 #cvweb-resume[data-density=airy] h2{margin-bottom:18px}
 #cvweb-resume[data-theme=dark]{--cv-paper:#202b33;--cv-ink:#f2f6f8;--cv-muted:#d1dce1;--cv-line:#637982}
 #cvweb-resume[data-theme=dark] .cv-main h2{color:#f2f6f8}
-@page{size:A4;margin:12mm}
+/* Empty margin boxes suppress Chromium's automatic date, title, URL and page count.
+   Keep the existing A4 size and 12 mm margins so the CV itself does not move. */
+@page{
+  size:A4;
+  margin:12mm;
+  @top-left{content:""}
+  @top-center{content:""}
+  @top-right{content:""}
+  @bottom-left{content:""}
+  @bottom-center{content:""}
+  @bottom-right{content:""}
+}
 @media print{
   html,body{width:auto;max-width:none}
   #cvweb-resume{width:100%;min-height:272mm}

@@ -69,10 +69,7 @@
 .cvw-shell .card-heading h3{font-weight:600;font-size:15px;margin:0;line-height:1.4}
 .cvw-shell .color-name{display:none}
 .cvw-shell .template-card>p{font-size:13px;color:var(--muted);margin:7px 0 0}
-.cvw-shell .design-credit{font-size:11px;color:var(--muted);margin:10px 0}
-.cvw-shell .design-credit summary{cursor:pointer;min-height:44px;align-content:center}
-.cvw-shell .design-credit a{display:inline-flex;min-height:44px;align-items:center}
-.cvw-shell .card-actions{display:flex;justify-content:space-between;gap:15px;font-size:12px}
+.cvw-shell .card-actions{display:flex;justify-content:space-between;gap:15px;font-size:12px;margin-top:12px}
 .cvw-shell .card-actions a{min-height:44px;display:inline-flex;align-items:center}
 .cvw-shell .catalogue-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--rule);margin-top:36px;padding-top:24px}
 .cvw-shell .catalogue-bottom p{margin:0;color:var(--muted)}
