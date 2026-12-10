@@ -1,8 +1,8 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=5869a33c91b28532';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=5869a33c91b28532';
-import {requestPrintAd} from './assets/cvw-print-ad.js?v=5869a33c91b28532';
-import {createPrintSnapshot,readPrintSnapshot} from './assets/cvw-print-state.js?v=5869a33c91b28532';
-import {createCVPDF,offerPDF} from './assets/cvw-download-pdf.js?v=5869a33c91b28532';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=fc2a054011204fe6';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=fc2a054011204fe6';
+import {requestPrintAd} from './assets/cvw-print-ad.js?v=fc2a054011204fe6';
+import {createPrintSnapshot,readPrintSnapshot} from './assets/cvw-print-state.js?v=fc2a054011204fe6';
+import {createCVPDF,offerPDF} from './assets/cvw-download-pdf.js?v=fc2a054011204fe6';
 
 const get = id => document.getElementById(id);
 const release = new URL(import.meta.url).searchParams.get('v') || 'development';
