@@ -1,5 +1,6 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=31bc95d88406902f';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=31bc95d88406902f';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=52c7bfa9354ca8c3';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=52c7bfa9354ca8c3';
+import {requestPrintAd} from './assets/cvw-print-ad.js?v=52c7bfa9354ca8c3';
 
 const get = id => document.getElementById(id);
 const release = new URL(import.meta.url).searchParams.get('v') || 'development';
@@ -251,11 +252,15 @@ async function printCV() {
         syncPrintButton();
     }
 }
-get('print').onclick = printCV;
+function requestPrint() {
+    if (!ready || uploadingPhoto || printing) return;
+    return requestPrintAd(printCV,{name:draft.name,trigger:get('print')});
+}
+get('print').onclick = requestPrint;
 document.addEventListener('keydown',event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'p') {
         event.preventDefault();
-        printCV();
+        requestPrint();
     }
 });
 function showMobileView(view) {

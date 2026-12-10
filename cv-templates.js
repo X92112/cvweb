@@ -1,4 +1,4 @@
-import {designFor} from './cv-designs.js?v=31bc95d88406902f';
+import {designFor} from './cv-designs.js?v=52c7bfa9354ca8c3';
 
 const SOURCE_LAYOUTS = {
   "classic": {

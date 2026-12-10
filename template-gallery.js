@@ -1,4 +1,4 @@
-import {CV_TEMPLATES} from './cv-templates.js?v=31bc95d88406902f';
+import {CV_TEMPLATES} from './cv-templates.js?v=52c7bfa9354ca8c3';
 
 const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const grid=document.getElementById('templateGrid');
@@ -6,6 +6,8 @@ const search=document.getElementById('templateSearch');
 const layout=document.getElementById('layoutFilter');
 const count=document.getElementById('templateCount');
 const cards=[];
+let visibleLimit=12;
+const showMore=document.getElementById('showMoreTemplates');
 
 
 for (const family of new Map(CV_TEMPLATES.map(template=>[template.layout,template.family]))) {
@@ -37,7 +39,7 @@ for (const template of CV_TEMPLATES) {
         <iframe loading="lazy" src="template-preview.html?template=${template.id}&amp;v=${release}" title="${template.name} sample" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>
       </div>
     </a>
-    <div class="card-heading"><h3>${template.name}</h3><span class="color-name"><i style="background:${template.accent}" aria-hidden="true"></i>${template.color}</span></div>
+    <div class="card-heading"><span class="card-number">${String(cards.length+1).padStart(3,'0')}</span><h3>${template.name}</h3><span class="color-name"><i style="background:${template.accent}" aria-hidden="true"></i>${template.color}</span></div>
     <p>${template.description}</p>
     <details class="design-credit"><summary>Design credit</summary><a class="source-credit" href="${template.sourceUrl}" target="_blank" rel="noopener noreferrer">Original template source ↗</a></details>
     <div class="card-actions"><a href="${preview}">Preview</a><a class="use-template" href="editor.html?template=${template.id}&amp;v=${release}">Use template <span aria-hidden="true">→</span></a></div>`;
@@ -56,20 +58,27 @@ const previewSizes=new ResizeObserver(entries=>{
   }
 });
 for(const stage of document.querySelectorAll('.source-thumb'))previewSizes.observe(stage);
-function filterTemplates() {
+function filterTemplates(reset=true) {
+  if(reset)visibleLimit=12;
   const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let visible=0;
   for(const {element,template} of cards) {
     const text=(template.name+' '+template.description+' '+template.keywords).toLowerCase();
     const matches=(!layout.value || template.layout===layout.value) && terms.every(term=>text.includes(term));
-    element.hidden=!matches;
     if(matches)visible++;
+    element.hidden=!matches || visible>visibleLimit;
   }
-  count.textContent=visible+' of '+CV_TEMPLATES.length+' templates';
+  const filtered=terms.length>0 || !!layout.value;
+  count.textContent='Showing '+Math.min(visible,visibleLimit)+' of '+visible+(filtered?' matching templates':'');
+  showMore.hidden=visible<=visibleLimit;
   document.getElementById('noTemplates').hidden=visible!==0;
 }
-search.addEventListener('input',filterTemplates);
-layout.addEventListener('change',filterTemplates);
+search.addEventListener('input',()=>filterTemplates());
+layout.addEventListener('change',()=>filterTemplates());
+showMore.addEventListener('click',()=>{
+  visibleLimit+=12;
+  filterTemplates(false);
+});
 document.getElementById('clearSearch').addEventListener('click',()=>{
   search.value='';
   layout.value='';
