@@ -1,4 +1,4 @@
-import {CV_TEMPLATES} from './cv-templates.js?v=9f3cdc6f52c8da12';
+import {CV_TEMPLATES} from './cv-templates.js?v=cb7d6042fef7e01f';
 
 const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const grid=document.getElementById('templateGrid');
@@ -37,7 +37,7 @@ for (const template of CV_TEMPLATES) {
         <iframe loading="lazy" src="template-preview.html?template=${template.id}&amp;v=${release}" title="${template.name} sample" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin"></iframe>
       </div>
     </a>
-    <div class="card-heading"><h3>${template.family}</h3><span class="color-name"><i style="background:${template.accent}" aria-hidden="true"></i>${template.color}</span></div>
+    <div class="card-heading"><h3>${template.name}</h3><span class="color-name"><i style="background:${template.accent}" aria-hidden="true"></i>${template.color}</span></div>
     <p>${template.description}</p>
     <details class="design-credit"><summary>Design credit</summary><a class="source-credit" href="${template.sourceUrl}" target="_blank" rel="noopener noreferrer">Original template source ↗</a></details>
     <div class="card-actions"><a href="${preview}">Preview</a><a class="use-template" href="editor.html?template=${template.id}&amp;v=${release}">Use template <span aria-hidden="true">→</span></a></div>`;

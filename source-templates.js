@@ -1,4 +1,4 @@
-import {findTemplate} from './cv-templates.js?v=9f3cdc6f52c8da12';
+import {findTemplate} from './cv-templates.js?v=cb7d6042fef7e01f';
 
 const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const sourceCache=new Map();
@@ -57,30 +57,59 @@ export async function sourceDocument(template){
         field.removeAttribute('style');
         field.removeAttribute('hidden');
     }
+    const design=template.design;
     const page=doc.createElement('article');
     page.id='cvweb-resume';
-    page.dataset.variant=template.layout;
+    for(const [key,value] of Object.entries(design)) {
+        if(['composition','identity','header','sections','photo','type','rail','density','theme'].includes(key)) {
+            page.dataset[key]=value;
+        }
+    }
     page.style.setProperty('--cv-accent',template.accent);
+    page.style.setProperty('--cv-tint',template.tint);
     page.style.setProperty('--cv-rail',railColors[template.color]);
+    const body=doc.createElement('div');
+    body.className='cv-body';
     const rail=doc.createElement('aside');
     rail.className='cv-rail';
-    const photo=fields.get('photo');
-    photo.className='cv-photo';
-    photo.alt='Profile portrait';
-    rail.append(photo);
-    for(const [key,title] of [['contact','Contact'],['education','Education'],['skills','Skills'],['languages','Languages']]) {
-        rail.append(section(doc,key,title,fields.get(key)));
-    }
     const main=doc.createElement('main');
     main.className='cv-main';
     const header=doc.createElement('header');
     header.className='cv-identity';
-    header.append(fields.get('name'),fields.get('role'));
-    main.append(header);
-    for(const [key,title] of [['summary','Profile'],['experience','Work experience'],['references','Reference']]) {
-        main.append(section(doc,key,title,fields.get(key)));
+    const identity=doc.createElement('div');
+    identity.className='cv-identity-text';
+    identity.append(fields.get('name'),fields.get('role'));
+    const photo=fields.get('photo');
+    photo.className='cv-photo';
+    photo.alt='Profile portrait';
+    if(design.identity==='main') {
+        rail.append(photo);
+        header.append(identity);
+        main.append(header);
+    } else {
+        header.append(identity,photo);
+        if(design.identity==='rail')rail.append(header);
+        else page.append(header);
     }
-    page.append(rail,main);
+    const educationInMain=['single','top-band'].includes(design.composition) || template.layout==='academic';
+    const skillsInMain=template.layout==='split';
+    const railFields=[['contact','Contact']];
+    if(!educationInMain)railFields.push(['education','Education']);
+    if(!skillsInMain)railFields.push(['skills','Skills']);
+    railFields.push(['languages','Languages']);
+    for(const [key,title] of railFields)rail.append(section(doc,key,title,fields.get(key)));
+    const content=doc.createElement('div');
+    content.className='cv-main-content';
+    const mainFields=[['summary','Profile']];
+    if(template.layout==='academic')mainFields.push(['education','Education']);
+    mainFields.push(['experience','Work experience']);
+    if(educationInMain && template.layout!=='academic')mainFields.push(['education','Education']);
+    if(skillsInMain)mainFields.push(['skills','Technical skills']);
+    mainFields.push(['references','Reference']);
+    for(const [key,title] of mainFields)content.append(section(doc,key,title,fields.get(key)));
+    main.append(content);
+    body.append(rail,main);
+    page.append(body);
     doc.body.replaceChildren(page);
     for(const style of doc.head.querySelectorAll('style,link[rel=stylesheet]'))style.remove();
     const stylesheet=doc.createElement('link');
@@ -172,6 +201,13 @@ export function updateSourceDocument(doc,draft){
         if(parent)parent.hidden=!value.trim();
         else if(key!=='name')field.hidden=!value.trim();
     }
+    const rail=doc.querySelector('.cv-rail');
+    rail.hidden=false;
+    const hasRailContent=[...rail.querySelectorAll('[data-field]')].some(field=>
+        !field.closest('[hidden]') && (field.dataset.field==='photo' || field.textContent.trim())
+    );
+    rail.hidden=!hasRailContent;
+    doc.getElementById('cvweb-resume').classList.toggle('cv-no-rail',!hasRailContent);
 }
 export async function renderedSource(template,draft){
     const doc=await sourceDocument(template);
