@@ -1,123 +1,123 @@
 const SOURCE_LAYOUTS = {
   "classic": {
     "folder": "01-minimalist",
-    "name": "Minimalist",
-    "description": "A restrained single-column CV with fine section rules.",
-    "keywords": "minimal simple single-column"
+    "name": "Classic Profile",
+    "description": "A crisp sans-serif identity, circular photo, and an organized dark sidebar.",
+    "keywords": "classic clean professional two-column dark-sidebar white-body"
   },
   "sidebar": {
     "folder": "02-modern-sidebar",
     "name": "Portrait Sidebar",
-    "description": "A framed portrait, soft side panels, and a deep-colored career column.",
-    "keywords": "modern professional photo two-column portrait navy contour"
+    "description": "A circular portrait above education, contact details, skills, and languages.",
+    "keywords": "portrait navy professional photo two-column dark-sidebar white-body"
   },
   "minimal": {
     "folder": "04-ats-friendly",
-    "name": "Plain Professional",
-    "description": "A plain text-led CV with clear headings and a continuous reading order.",
-    "keywords": "simple formal single-column"
+    "name": "Minimal Profile",
+    "description": "Quiet headings and fine rules around a clear, white reading column.",
+    "keywords": "minimal simple clean two-column dark-sidebar white-body"
   },
   "executive": {
     "folder": "13-executive",
-    "name": "Executive",
-    "description": "A serif masthead with a formal executive section hierarchy.",
-    "keywords": "business formal manager single-column"
+    "name": "Executive Profile",
+    "description": "A formal serif identity with strong section hierarchy and restrained detail.",
+    "keywords": "executive business manager serif two-column dark-sidebar white-body"
   },
   "modern": {
     "folder": "09-corporate-professional",
-    "name": "Corporate Professional",
-    "description": "A corporate header above a broad career column and a qualifications rail.",
-    "keywords": "corporate professional two-column right-sidebar"
+    "name": "Modern Profile",
+    "description": "Contemporary typography with a dark profile rail and clear career entries.",
+    "keywords": "modern corporate professional two-column dark-sidebar white-body"
   },
   "compact": {
     "folder": "17-two-column-compact",
-    "name": "Two Column Compact",
-    "description": "A dense two-column layout with a compact header.",
-    "keywords": "compact concise two-column"
+    "name": "Compact Profile",
+    "description": "Closer spacing and efficient section gaps for a concise professional CV.",
+    "keywords": "compact concise dense two-column dark-sidebar white-body"
   },
   "centered": {
     "folder": "12-student-entry-level",
-    "name": "Student",
-    "description": "An approachable layout with education placed before experience.",
-    "keywords": "student entry-level single-column"
+    "name": "Centered Profile",
+    "description": "A centered masthead with balanced type and a continuous dark information rail.",
+    "keywords": "centered balanced two-column dark-sidebar white-body"
   },
   "split": {
     "folder": "05-developer-tech",
-    "name": "Developer",
-    "description": "Monospace details and a technical heading system for developers.",
-    "keywords": "developer engineer technical single-column"
+    "name": "Wide Rail Profile",
+    "description": "A wider profile rail gives education and supporting details extra room.",
+    "keywords": "wide asymmetric rail two-column dark-sidebar white-body"
   },
   "editorial": {
     "folder": "08-elegant-serif",
-    "name": "Elegant Serif",
-    "description": "Serif typography and a subtle accent for a typeset document.",
-    "keywords": "elegant classic serif single-column"
+    "name": "Editorial Profile",
+    "description": "Serif identity and section headings with a calm, text-led main column.",
+    "keywords": "editorial elegant serif two-column dark-sidebar white-body"
   },
   "timeline": {
     "folder": "07-timeline",
-    "name": "Timeline",
-    "description": "A chronological layout with a visual career progression.",
-    "keywords": "career timeline single-column"
+    "name": "Career Timeline",
+    "description": "Readable career entries follow a subtle timeline with aligned dates.",
+    "keywords": "career timeline two-column dark-sidebar white-body"
   },
   "signature": {
     "folder": "10-startup-founder",
-    "name": "Startup Founder",
-    "description": "A confident name and an open, entrepreneurial document layout.",
-    "keywords": "startup founder bold single-column"
+    "name": "Signature Profile",
+    "description": "A distinctive serif name and precise section alignment.",
+    "keywords": "signature personal serif two-column dark-sidebar white-body"
   },
   "academic": {
     "folder": "11-academic-cv",
-    "name": "Academic CV",
-    "description": "Education-first sections with scholarly serif typography.",
-    "keywords": "academic researcher education single-column"
+    "name": "Academic Profile",
+    "description": "Education in the profile rail, paired with a scholarly reading column.",
+    "keywords": "academic research education two-column dark-sidebar white-body"
   },
   "studio": {
     "folder": "18-designer-visual",
-    "name": "Designer Visual",
-    "description": "A photo-led introduction with a visual designer layout.",
-    "keywords": "designer creative photo single-column"
+    "name": "Studio Profile",
+    "description": "A defined circular portrait frame and a simple designer-focused structure.",
+    "keywords": "studio designer creative photo two-column dark-sidebar white-body"
   },
   "professional": {
     "folder": "16-print-optimized",
-    "name": "Print Optimized",
-    "description": "A measured, print-oriented CV with traditional typography.",
-    "keywords": "print professional formal single-column"
+    "name": "Professional Profile",
+    "description": "Clear section rules, readable dates, and consistent alignment throughout.",
+    "keywords": "professional recruiter formal two-column dark-sidebar white-body"
   },
   "monochrome": {
     "folder": "06-dark-mode",
-    "name": "Dark Mode",
-    "description": "A dark screen presentation that prints with a white background.",
-    "keywords": "dark monochrome single-column"
+    "name": "Ink Profile",
+    "description": "A charcoal profile rail with crisp typography and a white career column.",
+    "keywords": "ink charcoal monochrome two-column dark-sidebar white-body"
   },
   "ribbon": {
     "folder": "15-gradient-colorful",
-    "name": "Colorful",
-    "description": "A colored identity banner with a calm, open reading column.",
-    "keywords": "colorful banner bold single-column"
+    "name": "Accent Profile",
+    "description": "An accent keyline anchors the name while the career column stays open.",
+    "keywords": "accent name keyline two-column dark-sidebar white-body"
   },
   "journal": {
     "folder": "03-creative-portfolio",
-    "name": "Creative Portfolio",
-    "description": "A strong creative masthead with an asymmetric information grid.",
-    "keywords": "creative designer portfolio two-column"
+    "name": "Journal Profile",
+    "description": "Serif section labels and fine double rules give the page a typeset rhythm.",
+    "keywords": "journal writer serif two-column dark-sidebar white-body"
   },
   "horizon": {
     "folder": "19-freelancer-consultant",
-    "name": "Freelancer",
-    "description": "An open consultant profile with a text-led career history.",
-    "keywords": "freelance consultant single-column"
+    "name": "Open Profile",
+    "description": "A little extra space around the masthead keeps the introduction unhurried.",
+    "keywords": "open airy spacious two-column dark-sidebar white-body"
   },
   "outline": {
     "folder": "14-infographic",
-    "name": "Visual Skills",
-    "description": "A visual skills section with clear, readable experience entries.",
-    "keywords": "visual skills single-column"
+    "name": "Framed Profile",
+    "description": "Thin perimeter and section rules organize the page with a precise frame.",
+    "keywords": "framed outline structured two-column dark-sidebar white-body"
   },
   "folio": {
     "folder": "20-rtl-multilingual",
-    "name": "Multilingual",
-    "description": "A direction-aware layout that supports left-to-right and right-to-left content.",
-    "keywords": "multilingual arabic rtl single-column"
+    "name": "International Profile",
+    "description": "A direction-aware professional layout for multilingual names and content.",
+    "keywords": "international multilingual arabic rtl two-column dark-sidebar white-body"
   }
 };
 const palettes = [

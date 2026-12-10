@@ -1,5 +1,5 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=601268cd9c15d8ee';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=601268cd9c15d8ee';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=9f3cdc6f52c8da12';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=9f3cdc6f52c8da12';
 
 const get = id => document.getElementById(id);
 const release = new URL(import.meta.url).searchParams.get('v') || 'development';
@@ -152,6 +152,19 @@ for (const [id,label] of fields) {
     input.value = draft[id];
     if (input.tagName === 'TEXTAREA') input.rows = 3;
     get('fields').append(caption,input);
+    const hintText = {
+        experience: 'Separate jobs with a blank line. Start bullet points with a dash.',
+        education: 'Separate qualifications with a blank line.',
+        references: 'Separate reference contacts with a blank line.'
+    }[id];
+    if (hintText) {
+        const hint = document.createElement('p');
+        hint.id = id + 'Hint';
+        hint.className = 'field-hint';
+        hint.textContent = hintText;
+        input.setAttribute('aria-describedby',hint.id);
+        get('fields').append(hint);
+    }
     input.oninput = () => {
         draft[id] = input.value;
         render();
