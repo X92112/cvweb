@@ -1,6 +1,6 @@
-import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=2efaae5b4c023692';
-import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=2efaae5b4c023692';
-import {requestPrintAd} from './assets/cvw-print-ad.js?v=2efaae5b4c023692';
+import {CV_TEMPLATES,findTemplate} from './cv-templates.js?v=b608e697df7d1723';
+import {renderedSource,updateSourceDocument,SAMPLE_CV,PHOTO_PLACEHOLDER} from './source-templates.js?v=b608e697df7d1723';
+import {requestPrintAd} from './assets/cvw-print-ad.js?v=b608e697df7d1723';
 
 const get = id => document.getElementById(id);
 const release = new URL(import.meta.url).searchParams.get('v') || 'development';

@@ -1,4 +1,4 @@
-import {CV_TEMPLATES} from '../cv-templates.js?v=2efaae5b4c023692';
+import {CV_TEMPLATES} from '../cv-templates.js?v=b608e697df7d1723';
 
 // Presentation only: the existing editor still creates, saves and renders every field.
 const get=id=>document.getElementById(id);

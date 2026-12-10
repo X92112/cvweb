@@ -1,4 +1,4 @@
-import {findTemplate} from './cv-templates.js?v=2efaae5b4c023692';
+import {findTemplate} from './cv-templates.js?v=b608e697df7d1723';
 
 const release=new URL(import.meta.url).searchParams.get('v') || 'development';
 const sourceCache=new Map();
